@@ -1,0 +1,55 @@
+{% extends 'label_music_manager/base.html' %}
+{% load i18n %}
+{% block content %}
+
+<div class="album-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% if perms.label_music_manager.editor %}
+            <div class="button-box">
+                <a href="{% url 'album-edit-one' album.id %}">
+                    <button class="button1">  {% trans 'Edit Album' %}</button>
+                </a>
+                <a href="{% url 'album-delete-one' album.id %}">
+                    <button class="button2">  {% trans 'Delete Album' %}</button>
+                </a>
+            </div>
+    {% elif perms.label_music_manager.artist %}
+            {% if album.artist == display_name %}
+                <div class="button-box">
+                    <a href="{% url 'album-edit-one' album.id %}">
+                        <button class="button1">  {% trans 'Edit Album' %}</button>
+                    </a>
+                </div>
+            {% endif %}
+    {% endif %}
+        <div class="album-box remove-clickable">
+            <div class="album-image">
+                <img src="{{ album.cover_image.url }}">
+            </div>
+            <div class="album-details">
+                <h2 class="album-title">{{ album.title }}</h2>
+                {{ album.artist }}
+                <p>{{ album.description }}</p>
+                {{ album.price }} ({{album.get_format_display}})
+                <p>Release: {{ album.release_date }}</p>
+            </div>
+        </div>
+        <div class="album-box remove-clickable">
+            <div class="album-details">
+                <h2 class="album-title">{% trans 'Tracklist:' %}</h2>
+                {% for track in album.ordered_tracks %}
+                <p>{{forloop.counter}}. {{track.title.upper}} {{track.length}}s</p>
+                {% empty %}
+                    <p>{% trans 'No songs in this album' %}</p> 
+                {% endfor %}
+            </div>
+        </div>
+
+</div>
+{% endblock %}
