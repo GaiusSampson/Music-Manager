@@ -138,6 +138,9 @@ class Command(BaseCommand):
         
         print('Sample data added to database')
 
+        MusicManagerUser.objects.all().delete()
+        User.objects.all().delete()
+
         self.user_with_editor_permission = User.objects.create_user(username='editor', password='pass')
         self.user_with_editor_permission.save()
         self.user_with_editor_permission.user_permissions.add(Permission.objects.get(codename='editor'))
